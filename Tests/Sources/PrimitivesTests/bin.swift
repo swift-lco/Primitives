@@ -77,6 +77,10 @@ enum PrimitivesTestSuite {
             try run_graph_selection_tests()
         }
 
+        Test("build-environment", tags: ["build-environment"]) {
+            try run_build_environment_tests()
+        }
+
         Test("graph-references", tags: ["graph"]) {
             try run_reference_set_tests()
         }
