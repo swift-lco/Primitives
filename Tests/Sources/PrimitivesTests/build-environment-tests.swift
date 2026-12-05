@@ -7,6 +7,7 @@ func run_build_environment_tests() throws {
 
     try expect(try BuildEnvironment(resolving: "test") == .test, "resolves a preset")
     try expect(try BuildEnvironment(resolving: "test").has(.mocked), "resolved traits")
+    try expect(BuildEnvironment.test.has(.inspection) && !BuildEnvironment.public.has(.inspection), "inspection off in public builds")
     do {
         _ = try BuildEnvironment(resolving: "staging")
         try expect(false, "unknown identifier throws")

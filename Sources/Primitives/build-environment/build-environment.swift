@@ -42,6 +42,10 @@ public struct BuildEnvironment:
         case analytics
         /// Debug output and build banners.
         case diagnostics
+        /// The build inspector: a panel on every page (this page, the site
+        /// tree with hidden pages, the diagnostics findings) and `/_build/`
+        /// reports. Never in a build that is served publicly.
+        case inspection
     }
 
     public enum ResolutionError:
@@ -92,16 +96,17 @@ public struct BuildEnvironment:
         identifier.rawValue
     }
 
-    /// A developer's machine: internal content, mocks, diagnostics.
+    /// A developer's machine: internal content, mocks, diagnostics, the
+    /// inspector.
     public static let local = BuildEnvironment(
         identifier: "local",
-        traits: [.internal_content, .mocked, .diagnostics]
+        traits: [.internal_content, .mocked, .diagnostics, .inspection]
     )
 
-    /// The test build: internal content and mocks.
+    /// The test build: internal content, mocks and the inspector.
     public static let test = BuildEnvironment(
         identifier: "test",
-        traits: [.internal_content, .mocked]
+        traits: [.internal_content, .mocked, .inspection]
     )
 
     /// The live build: public content, indexed, with analytics.
