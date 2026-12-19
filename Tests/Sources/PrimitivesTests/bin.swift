@@ -221,6 +221,14 @@ enum PrimitivesTestSuite {
             try test_date_completion_context()
         }
 
+        Test("partial-date-parsing", tags: ["date"]) {
+            try test_partial_date_parsing()
+        }
+
+        Test("date-distance", tags: ["date"]) {
+            try test_date_distance()
+        }
+
         Test("invariance-construction-bridge", tags: ["invariant", "invariance"]) {
             try test_invariance_construction_bridge()
         }

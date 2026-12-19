@@ -223,6 +223,7 @@ public enum DateSpecificationError:
         day: Int,
         timezoneIdentifier: String
     )
+    case unparsableDate(String)
 
     public var errorDescription: String? {
         switch self {
@@ -257,6 +258,8 @@ public enum DateSpecificationError:
             let timezoneIdentifier
         ):
             return "Invalid date components year=\(year) month=\(month) day=\(day) timezone=\(timezoneIdentifier)"
+        case .unparsableDate(let text):
+            return "'\(text)' isn't a date: use yyyy-MM-dd (or yyyy-MM, yyyy)"
         }
     }
 }
