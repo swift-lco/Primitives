@@ -8,6 +8,10 @@ import Foundation
 /// current coding path, with the typed construction error preserved as
 /// `underlyingError`.
 ///
+/// Both go through a single value container. A coder gives `Decimal`, `Date`,
+/// `URL` and `Data` their usual form only when it sees the type itself, which
+/// it doesn't when the value codes itself.
+///
 /// Adopt this only when `Raw`'s encoding is the intended wire format; types
 /// with an established keyed format should keep explicit coding.
 public protocol CodableInvariant: MutableInvariant, Codable
@@ -17,9 +21,9 @@ public extension CodableInvariant {
     init(
         from decoder: Decoder
     ) throws {
-        let raw = try Raw(
-            from: decoder
-        )
+        let raw = try decoder
+            .singleValueContainer()
+            .decode(Raw.self)
 
         do {
             try self.init(
@@ -39,8 +43,7 @@ public extension CodableInvariant {
     func encode(
         to encoder: Encoder
     ) throws {
-        try raw.encode(
-            to: encoder
-        )
+        var container = encoder.singleValueContainer()
+        try container.encode(raw)
     }
 }

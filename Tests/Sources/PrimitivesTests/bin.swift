@@ -217,6 +217,22 @@ enum PrimitivesTestSuite {
             try test_codable_invariant_coding()
         }
 
+        Test("codable-invariant-special-raws", tags: ["invariant", "json"]) {
+            try test_codable_invariant_special_raws()
+        }
+
+        Test("codable-invariant-plain-raws", tags: ["invariant", "json"]) {
+            try test_codable_invariant_plain_raws()
+        }
+
+        Test("codable-invariant-null", tags: ["invariant", "json"]) {
+            try test_codable_invariant_null()
+        }
+
+        Test("codable-invariant-refusal", tags: ["invariant", "json"]) {
+            try test_codable_invariant_refusal()
+        }
+
         Test("date-completion-context", tags: ["date", "invariant"]) {
             try test_date_completion_context()
         }
