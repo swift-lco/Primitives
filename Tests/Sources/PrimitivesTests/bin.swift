@@ -1,25 +1,9 @@
 import Testing
 
-private enum PrimitivesTestMainError: Error {
-    case failed
-}
-
 @main
 enum PrimitivesTestMain {
-    static func main() async throws {
-        let reporter = PlainTextTestReporter()
-        let result = await TestRunner.run(
-            PrimitivesTestSuite.suite,
-            sink: reporter
-        )
-
-        print(
-            await reporter.rendered()
-        )
-
-        if result.isFailure {
-            throw PrimitivesTestMainError.failed
-        }
+    static func main() async {
+        await TestCLI.run(PrimitivesTestSuite.suite)
     }
 }
 
